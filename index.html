@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💥 PQQ SHORT</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+            margin: 0;
+            padding-bottom: 50px;
+        }
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .controls-area {
+            background: #eef2f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border: 1px solid #ddd;
+        }
+        .control-item {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #2c3e50;
+            cursor: pointer;
+        }
+        .control-item input {
+            margin-right: 8px;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        .track {
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s;
+        }
+        .track.active-track {
+            background-color: #e8f8f5;
+            border-left: 5px solid #2ecc71;
+        }
+        .track:last-child {
+            border-bottom: none;
+        }
+        .track-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        audio {
+            width: 100%;
+            outline: none;
+            margin-bottom: 10px; /* Thêm khoảng cách giữa audio và lời bài hát */
+        }
+        audio::-webkit-media-controls-panel {
+            background-color: #f1f3f4;
+        }
+
+        /* PHẦN CSS CHO LYRIC MỚI THÊM */
+        .lyric-section {
+            margin-top: 5px;
+        }
+        .lyric-section summary {
+            font-size: 14px;
+            font-weight: 600;
+            color: #3498db;
+            cursor: pointer;
+            outline: none;
+            user-select: none;
+            transition: color 0.2s;
+        }
+        .lyric-section summary:hover {
+            color: #2980b9;
+        }
+        .lyric-content {
+            margin-top: 10px;
+            padding: 12px;
+            background-color: #fcfcfc;
+            border-left: 3px solid #3498db;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            white-space: pre-line; /* Giúp giữ nguyên các lần xuống dòng khi dán text */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>💥 PQQ SHORTS</h1>
+        
+        <div class="controls-area">
+            <label class="control-item">
+                <input type="checkbox" id="autoNextCheck" checked> 
+                Tự động chuyển bài
+            </label>
+            <label class="control-item">
+                <input type="checkbox" id="shuffleCheck"> 
+                Phát ngẫu nhiên
+            </label>
+        </div>
+
+        <div class="track">
+            <div class="track-title">1. Quan_niem_hoi_tho_Kiss_the_Rain</div>
+            <audio controls>
+                <source src="Quan_niem_hoi_tho_Kiss_the_Rain.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        <div class="track">
+            <div class="track-title">2. Diet_De_Kiss_the_Rain</div>
+            <audio controls>
+                <source src="Diet_De_Kiss_the_Rain.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        <div class="track">
+            <div class="track-title">3. Quan_minh_co_rac_cat_bui_Kiss_the_Rain</div>
+            <audio controls>
+                <source src="Quan_minh_co_rac_cat_bui_Kiss_the_Rain.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+
+    </div>
+
+    <script>
+        // Lấy tất cả thẻ audio và thẻ bao quanh (track)
+        const allAudios = document.querySelectorAll('audio');
+        const allTracks = document.querySelectorAll('.track');
+        
+        const autoNextCheck = document.getElementById('autoNextCheck');
+        const shuffleCheck = document.getElementById('shuffleCheck');
+
+        // Hàm tắt tất cả các bài đang phát (trừ bài hiện tại)
+        function pauseOthers(currentAudio) {
+            allAudios.forEach((audio, index) => {
+                if (audio !== currentAudio) {
+                    audio.pause();
+                    audio.currentTime = 0; // Tua về đầu
+                    allTracks[index].classList.remove('active-track'); // Bỏ màu nền
+                }
+            });
+        }
+
+        // Hàm phát bài tiếp theo
+        function playNextSong(currentIndex) {
+            let nextIndex;
+
+            // Kiểm tra xem có đang bật chế độ Ngẫu nhiên không
+            if (shuffleCheck.checked) {
+                // Random một số khác với số hiện tại
+                do {
+                    nextIndex = Math.floor(Math.random() * allAudios.length);
+                } while (nextIndex === currentIndex && allAudios.length > 1);
+            } else {
+                // Chế độ tuần tự: Tăng index lên 1
+                nextIndex = currentIndex + 1;
+                // Nếu hết danh sách thì quay lại bài đầu tiên
+                if (nextIndex >= allAudios.length) {
+                    nextIndex = 0;
+                }
+            }
+
+            // Phát bài mới
+            const nextAudio = allAudios[nextIndex];
+            nextAudio.play();
+            // Cuộn màn hình tới bài đang hát (cho mượt)
+            allTracks[nextIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Gắn sự kiện cho từng bài hát
+        allAudios.forEach((audio, index) => {
+            
+            // 1. Khi bấm Play một bài
+            audio.addEventListener('play', () => {
+                pauseOthers(audio); // Tắt các bài khác
+                allTracks[index].classList.add('active-track'); // Đổi màu nền bài đang hát
+            });
+
+            // 2. Khi một bài hát kết thúc (Ended)
+            audio.addEventListener('ended', () => {
+                // Nếu chế độ "Tự động chuyển bài" được bật
+                if (autoNextCheck.checked) {
+                    playNextSong(index);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
